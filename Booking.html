@@ -13,7 +13,7 @@
             <tr>
                 <td><strong>Hours of Operation: </strong>Monday - Friday 8:00am-5:00pm</td>
                 <td><strong>Business Phone Number:</strong> (555) 123-4567</td>
-                <td><strong>Shop Location:</strong> 123 Main St, Detroit, MI</td>
+                <td><strong>Shop Location:</strong> 123 Main St, Lansing, MI</td>
             </tr>
         </table>
     </section>
@@ -37,17 +37,26 @@
 
     <!-- 4. BOOKING FORM SECTION -->
     <section class="booking-form-section">
-        <form id="booking-form">
+        <form id="booking-form" novalidate>
             <fieldset class="booking-fieldset">
                 <legend>Booking Form</legend>
+                
                 <label for="name">First Name:</label>
-                <input type="text" id="name" name="name" required>
+                <input type="text" id="name" name="name" placeholder="Enter your first name" required>
+                <span class="error-message" id="name-error"></span>
+
                 <label for="last-name">Last Name:</label>
-                <input type="text" id="last-name" name="last-name" required>
+                <input type="text" id="last-name" name="last-name" placeholder="Enter your last name" required>
+                <span class="error-message" id="last-name-error"></span>
+
                 <label for="phone">Phone Number:</label>
-                <input type="tel" id="phone" name="phone" required>
+                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" autocomplete="tel" pattern="(?:\d{10}|\d{3}[-.\s]\d{3}[-.\s]\d{4}|\(\d{3}\)\s?\d{3}[-.\s]\d{4})" required>
+                <span class="error-message" id="phone-error"></span>
+
                 <label for="email">Email Address:</label>
-                <input type="email" id="email" name="email" required>
+                <input type="email" id="email" name="email" placeholder="Enter your email address" autocomplete="email" pattern="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}" required>
+                <span class="error-message" id="email-error"></span>
+
                 <label for="service">Select Service:</label>
                 <select id="service" name="service" required>
                     <option value="">--Please choose an option--</option>
@@ -56,21 +65,95 @@
                     <option value="keyduplication">Key Duplication</option>
                     <option value="deadbolt">Deadbolt Installation</option>
                     <option value="smartlock">Smart Lock Setup</option>
+                    <option value="keyextraction">Broken Key Extraction</option>
+                    <option value="saferepair">Safe Opening & Lock Repair</option>
                     <option value="masterkey">Master Key Systems</option>
                     <option value="commercial">Commercial Security Solutions</option>
                 </select>
-                <label for="date">Preferred Date:</label>
+                <span class="error-message" id="service-error"></span>
+
+                <label>Service Location:</label>
+                <div class="service-location-options">
+                    <label class="radio-option">
+                        <input type="radio" name="service-location" value="in-shop" checked>
+                        <strong>In-Shop Visit</strong> (123 Main St, Lansing, MI)
+                    </label>
+                    <br>
+                    <label class="radio-option">
+                        <input type="radio" name="service-location" value="on-site">
+                        <strong>On-Site / Mobile Service</strong> (Services available within 30 miles of Lansing, MI)
+                    </label>
+                </div>
+                <span class="error-message" id="service-location-error"></span>
+
+                <!-- Conditional On-Site Address Fields (Hidden until On-Site is selected) -->
+                <div id="onsite-address-fields" hidden>
+                    <label for="street-address">Service Street Address:</label>
+                    <input type="text" id="street-address" name="street-address" placeholder="Enter street address (e.g., 456 W Saginaw Hwy)" autocomplete="street-address">
+                    <span class="error-message" id="street-address-error"></span>
+
+                    <label for="city">City:</label>
+                    <input type="text" id="city" name="city" placeholder="Enter city (e.g., Lansing)" autocomplete="address-level2">
+                    <span class="error-message" id="city-error"></span>
+
+                    <label for="zip">ZIP Code (Within 30 miles of Lansing, MI):</label>
+                    <input type="text" id="zip" name="zip" placeholder="Enter 5-digit ZIP code (e.g., 48917)" autocomplete="postal-code" pattern="(48906|48910|48911|48912|48915|48917|48924|48933|48823|48824|48825|48864|48840|48842|48854|48895|48892|49251|48819|49285|48837|48813|48827|48876|48821|48861|48890|49021|49076|49096|48820|48879|48808|48848|48822|48835|48831|48866|48894|48872|48857|48882|48867|48817|48414|48476|48429|48836|48843|48855|48169|48137|48875|48846|48851|48860|48873|48881|48849|48897|49073|49284|49277|49272|49259|49201|49202)(?:-\d{4})?" title="We provide mobile service within a 30-mile radius of Lansing, MI (e.g., 48917, 48823, 48864, 48837, 48842, 48854, 48813, 48820).">
+                    <span class="error-message" id="zip-error"></span>
+                </div>
+
+                <label for="date">Preferred Date (Monday - Friday):</label>
                 <input type="date" id="date" name="date" required>
-                <label for="time">Preferred Time:</label>
-                <input type="time" id="time" name="time" required>
+                <span class="error-message" id="date-error"></span>
+
+                <label for="time">Preferred Time (8:00 AM - 5:00 PM, at least 2 hours advance notice):</label>
+                <select id="time" name="time" required>
+                    <option value="">--Select a time--</option>
+                    <option value="08:30">8:30 AM</option>
+                    <option value="08:45">8:45 AM</option>
+                    <option value="09:00">9:00 AM</option>
+                    <option value="09:15">9:15 AM</option>
+                    <option value="09:30">9:30 AM</option>
+                    <option value="09:45">9:45 AM</option>
+                    <option value="10:00">10:00 AM</option>
+                    <option value="10:15">10:15 AM</option>
+                    <option value="10:30">10:30 AM</option>
+                    <option value="10:45">10:45 AM</option>
+                    <option value="11:00">11:00 AM</option>
+                    <option value="11:15">11:15 AM</option>
+                    <option value="11:30">11:30 AM</option>
+                    <option value="11:45">11:45 AM</option>
+                    <option value="12:00">12:00 PM</option>
+                    <option value="12:15">12:15 PM</option>
+                    <option value="12:30">12:30 PM</option>
+                    <option value="12:45">12:45 PM</option>
+                    <option value="13:00">1:00 PM</option>
+                    <option value="13:15">1:15 PM</option>
+                    <option value="13:30">1:30 PM</option>
+                    <option value="13:45">1:45 PM</option>
+                    <option value="14:00">2:00 PM</option>
+                    <option value="14:15">2:15 PM</option>
+                    <option value="14:30">2:30 PM</option>
+                    <option value="14:45">2:45 PM</option>
+                    <option value="15:00">3:00 PM</option>
+                    <option value="15:15">3:15 PM</option>
+                    <option value="15:30">3:30 PM</option>
+                    <option value="15:45">3:45 PM</option>
+                    <option value="16:00">4:00 PM</option>
+                    <option value="16:15">4:15 PM</option>
+                    <option value="16:30">4:30 PM</option>
+                </select>
+                <span class="error-message" id="time-error"></span>
             </fieldset>
 
             <fieldset class="Additional-Information">
                 <legend>Additional Information</legend>
+                
                 <label for="notes">Describe Location or Provide Additional Information:</label>
-                <textarea id="notes" name="notes" rows="4" cols="50"></textarea>
-                <label for="upload">Upload Relevant Documents or Images:</label>
-                <input type="file" id="upload" name="upload" accept=".jpg,.jpeg,.png,.pdf">
+                <textarea id="notes" name="notes" placeholder="Please describe your location or provide any additional information..." rows="4" cols="50"></textarea>
+
+                <label for="upload">Upload Relevant Documents or Images (Max 3 files: .jpg, .jpeg, .png, .pdf):</label>
+                <input type="file" id="upload" name="upload" accept=".jpg,.jpeg,.png,.pdf" multiple>
+                <span class="error-message" id="upload-error"></span>
             </fieldset>
 
             <fieldset class="Discount-Subscription">
@@ -87,18 +170,18 @@
             </fieldset>
 
             <!-- 5. SUBMISSION SECTION -->
-                <div class="form-actions">
-                    <button type="submit" class="btn-submit">Schedule Appointment</button>
-                </div>
-                </form>
-                <dialog id="confirmation-modal" class="confirmation-modal">
-                    <div class="modal-content">
-                        <h3>Appointment Request Received!</h3>
-                        <p>Thank you for choosing Cypher and Key. Our team will contact you shortly to confirm your booking.</p>
-                        <button type="button" id="close-modal-btn" class="btn-primary">Done</button>
-                    </div>
-                </dialog>
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">Schedule Appointment</button>
+            </div>
         </form>
+
+        <dialog id="confirmation-modal" class="confirmation-modal">
+            <div class="modal-content">
+                <h3>Appointment Request Received!</h3>
+                <p>Thank you for choosing Cypher and Key. Our team will contact you shortly to confirm your booking.</p>
+                <button type="button" id="close-modal-btn" class="btn-primary">Done</button>
+            </div>
+        </dialog>
     </section>
 
     <footer>
@@ -114,29 +197,287 @@
         <p class="footer-copy">&copy; 2026 Cypher and Key. All rights reserved.</p>
     </footer>
 
-        <script>
-            const bookingForm = document.getElementById("booking-form");
-            const modal = document.getElementById("confirmation-modal");
-            const closeBtn = document.getElementById("close-modal-btn");
+    <script>
+        const bookingForm = document.getElementById("booking-form");
+        const modal = document.getElementById("confirmation-modal");
+        const closeBtn = document.getElementById("close-modal-btn");
+        const fileInput = document.getElementById("upload");
+        const uploadError = document.getElementById("upload-error");
+        const dateInput = document.getElementById("date");
+        const timeInput = document.getElementById("time");
+        const locationRadios = document.querySelectorAll('input[name="service-location"]');
+        const onsiteAddressFields = document.getElementById("onsite-address-fields");
+        const onsiteInputIds = ["street-address", "city", "zip"];
+        const maxFiles = 3;
+        const minLeadTimeHours = 2; // Minimum advance notice required in hours
 
-            bookingForm.addEventListener("submit", function (e) {
-                e.preventDefault();
-                modal.showModal();
-                this.reset();
-            });
+        // Helper to format a Date object as local YYYY-MM-DD
+        function formatDateLocalISO(dateObj) {
+            const year = dateObj.getFullYear();
+            const month = String(dateObj.getMonth() + 1).padStart(2, "0");
+            const day = String(dateObj.getDate()).padStart(2, "0");
+            return `${year}-${month}-${day}`;
+        }
 
-            closeBtn.addEventListener("click", function () {
-                modal.close();
-                window.location.href = "index.html";
-            });
+        // Helper to format time as readable 12-hour string (e.g., 2:30 PM)
+        function formatTime12Hour(dateObj) {
+            return dateObj.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+        }
 
-            // Optional: Close when clicking outside the modal box
-            modal.addEventListener("click", function (e) {
-                if (e.target === modal) {
-                    modal.close();
-                    window.location.href = "index.html";
+        // Check if On-Site / Mobile Service is currently selected
+        function isOnSiteSelected() {
+            const selected = document.querySelector('input[name="service-location"]:checked');
+            return selected && selected.value === "on-site";
+        }
+
+        // Toggle visibility and required state of on-site address fields
+        function updateLocationFields() {
+            const onSite = isOnSiteSelected();
+            onsiteAddressFields.hidden = !onSite;
+
+            onsiteInputIds.forEach((id) => {
+                const input = document.getElementById(id);
+                const errorSpan = document.getElementById(`${id}-error`);
+                input.required = onSite;
+
+                if (!onSite) {
+                    input.value = "";
+                    errorSpan.textContent = "";
+                    input.classList.remove("input-error");
                 }
             });
-        </script>
+        }
+
+        locationRadios.forEach((radio) => {
+            radio.addEventListener("change", updateLocationFields);
+        });
+
+        // Prevent selecting past dates in the browser date picker
+        dateInput.min = formatDateLocalISO(new Date());
+
+        // Custom error rules for each required field
+        const fieldRules = [
+            {
+                id: "name",
+                emptyMsg: "Please enter your first name."
+            },
+            {
+                id: "last-name",
+                emptyMsg: "Please enter your last name."
+            },
+            {
+                id: "phone",
+                emptyMsg: "Please enter your phone number.",
+                invalidMsg: "Enter a valid 10-digit phone number (e.g., (555) 123-4567)."
+            },
+            {
+                id: "email",
+                emptyMsg: "Please enter your email address.",
+                invalidMsg: "Enter a valid email address (e.g., name@example.com)."
+            },
+            {
+                id: "service",
+                emptyMsg: "Please select a security service."
+            },
+            {
+                id: "street-address",
+                emptyMsg: "Please enter the service street address.",
+                conditional: isOnSiteSelected
+            },
+            {
+                id: "city",
+                emptyMsg: "Please enter the service city.",
+                conditional: isOnSiteSelected
+            },
+            {
+                id: "zip",
+                emptyMsg: "Please enter the service ZIP code.",
+                invalidMsg: "Sorry, on-site service is only available within 30 miles of Lansing, MI (e.g., 48917, 48823, 48864).",
+                conditional: isOnSiteSelected
+            },
+            {
+                id: "date",
+                emptyMsg: "Please select a preferred date.",
+                customCheck: function (value) {
+                    const todayStr = formatDateLocalISO(new Date());
+                    if (value < todayStr) {
+                        return "Please select today or a future date.";
+                    }
+                    const [year, month, day] = value.split("-").map(Number);
+                    const selectedDate = new Date(year, month - 1, day);
+                    const dayOfWeek = selectedDate.getDay(); // 0 = Sunday, 6 = Saturday
+                    if (dayOfWeek === 0 || dayOfWeek === 6) {
+                        return "We are closed on weekends. Please select a weekday (Monday - Friday).";
+                    }
+                    return "";
+                }
+            },
+            {
+                id: "time",
+                emptyMsg: "Please select a preferred time.",
+                customCheck: function (value) {
+                    if (value < "08:00" || value > "17:00") {
+                        return "Please select a time during business hours (8:00 AM - 5:00 PM).";
+                    }
+
+                    // Enforce minimum lead time when a valid date is selected
+                    if (dateInput.value) {
+                        const [year, month, day] = dateInput.value.split("-").map(Number);
+                        const [hours, minutes] = value.split(":").map(Number);
+                        const selectedDateTime = new Date(year, month - 1, day, hours, minutes, 0, 0);
+                        const earliestAllowed = new Date(Date.now() + minLeadTimeHours * 60 * 60 * 1000);
+
+                        if (selectedDateTime < earliestAllowed) {
+                            const earliestDateStr = formatDateLocalISO(earliestAllowed);
+                            if (dateInput.value === earliestDateStr) {
+                                return `Appointments require at least ${minLeadTimeHours} hours advance notice (earliest today: ${formatTime12Hour(earliestAllowed)}).`;
+                            }
+                            return `Appointments require at least ${minLeadTimeHours} hours advance notice. Please choose a later date or time.`;
+                        }
+                    }
+
+                    return "";
+                }
+            }
+        ];
+
+        // Helper function to validate a single field
+        function validateField(rule) {
+            const input = document.getElementById(rule.id);
+            const errorSpan = document.getElementById(`${rule.id}-error`);
+
+            // Skip validation if this field is conditionally hidden/inactive
+            if (rule.conditional && !rule.conditional()) {
+                errorSpan.textContent = "";
+                input.classList.remove("input-error");
+                return true;
+            }
+
+            const value = input.value.trim();
+
+            if (!value) {
+                errorSpan.textContent = rule.emptyMsg;
+                input.classList.add("input-error");
+                return false;
+            }
+
+            if (rule.customCheck) {
+                const customError = rule.customCheck(value);
+                if (customError) {
+                    errorSpan.textContent = customError;
+                    input.classList.add("input-error");
+                    return false;
+                }
+            } else if (!input.checkValidity() && rule.invalidMsg) {
+                errorSpan.textContent = rule.invalidMsg;
+                input.classList.add("input-error");
+                return false;
+            }
+
+            errorSpan.textContent = "";
+            input.classList.remove("input-error");
+            return true;
+        }
+
+        // Clear/re-check errors live as the user types or changes a selection
+        fieldRules.forEach((rule) => {
+            const input = document.getElementById(rule.id);
+            const eventType = input.tagName === "SELECT" || input.type === "date" || input.type === "time" ? "change" : "input";
+
+            input.addEventListener(eventType, function () {
+                validateField(rule);
+
+                // Re-validate time whenever the date changes
+                if (rule.id === "date" && timeInput.value) {
+                    const timeRule = fieldRules.find((r) => r.id === "time");
+                    validateField(timeRule);
+                }
+            });
+        });
+
+        // Enforce 3-file upload limit with inline error message
+        fileInput.addEventListener("change", function () {
+            if (this.files.length > maxFiles) {
+                uploadError.textContent = `You can only upload a maximum of ${maxFiles} files.`;
+                this.classList.add("input-error");
+                this.value = "";
+            } else {
+                uploadError.textContent = "";
+                this.classList.remove("input-error");
+            }
+        });
+
+        // Validate all fields on form submission
+        bookingForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            let isFormValid = true;
+            let firstInvalidInput = null;
+
+            fieldRules.forEach((rule) => {
+                const isValid = validateField(rule);
+                if (!isValid) {
+                    isFormValid = false;
+                    if (!firstInvalidInput) {
+                        firstInvalidInput = document.getElementById(rule.id);
+                    }
+                }
+            });
+
+            // Scroll to and focus the first invalid field
+            if (!isFormValid) {
+                firstInvalidInput.focus();
+                return;
+            }
+
+            // All valid: show confirmation modal and clear form
+            modal.showModal();
+            this.reset();
+            updateLocationFields(); // Re-hide address fields after reset
+            dateInput.min = formatDateLocalISO(new Date());
+            uploadError.textContent = "";
+            fileInput.classList.remove("input-error");
+        });
+
+        // Close modal and redirect to homepage
+        closeBtn.addEventListener("click", function () {
+            modal.close();
+            window.location.href = "index.html";
+        });
+
+        modal.addEventListener("click", function (e) {
+            if (e.target === modal) {
+                modal.close();
+                window.location.href = "index.html";
+            }
+        });
+                const serviceSelect = document.getElementById("service");
+        const inShopRadio = document.querySelector('input[name="service-location"][value="in-shop"]');
+        const onSiteRadio = document.querySelector('input[name="service-location"][value="on-site"]');
+
+        // Services that require a technician to travel to the customer's location
+        const onSiteOnlyServices = [
+            "lockout",
+            "deadbolt",
+            "smartlock",
+            "masterkey",
+            "commercial"
+        ];
+
+        serviceSelect.addEventListener("change", function () {
+            const selectedService = this.value;
+            if (!selectedService) return;
+
+            if (onSiteOnlyServices.includes(selectedService)) {
+                onSiteRadio.checked = true;
+            } else {
+                inShopRadio.checked = true;
+            }
+
+            // Automatically show or hide the required street address fields
+            updateLocationFields();
+        });
+    </script>
+    <script src="site.js"></script>
 </body>
 </html>
