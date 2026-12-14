@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Styles.css">
+    <title>Cypher and Key | Professional Security Solutions</title>
+</head>
+<body>
+    <!-- 1. TOP BUSINESS INFO BAR -->
+    <section class="Business-Information">
+        <table class="business-table">
+            <tr>
+                <td><strong>Hours of Operation: </strong>Monday - Friday 8:00am-5:00pm</td>
+                <td><strong>Business Phone Number:</strong> (555) 123-4567</td>
+                <td><strong>Shop Location:</strong> 123 Main St, Detroit, MI</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- 2. NAVIGATION MENU -->
+    <nav class="menu-bar">
+        <img class="menu-logo" src="images/Cypher_Key_Logo.jpg" alt="Cypher and Key Company Logo">
+        <ul class="menu-links">
+            <li><a href="HomePage.html">Home</a></li>
+            <li><a href="AboutUs.html">About Us</a></li>
+            <li><a href="Services.html">Services Provided</a></li>
+            <li><a href="Booking.html" class="cta-link">Schedule Appointment</a></li>
+        </ul>
+    </nav>
+
+    <!-- 3. BOOKING HERO HEADER -->
+    <header class="booking-hero">
+        <h1>Schedule Your Appointment</h1>
+        <p>Use the form below to request a service appointment. Our team will contact you to confirm your booking.</p>
+    </header>
+
+    <!-- 4. BOOKING FORM SECTION -->
+    <section class="booking-form-section">
+        <form id="booking-form">
+            <fieldset class="booking-fieldset">
+                <legend>Booking Form</legend>
+                <label for="name">First Name:</label>
+                <input type="text" id="name" name="name" required>
+                <label for="last-name">Last Name:</label>
+                <input type="text" id="last-name" name="last-name" required>
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" required>
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" required>
+                <label for="service">Select Service:</label>
+                <select id="service" name="service" required>
+                    <option value="">--Please choose an option--</option>
+                    <option value="lockout">Lockout Services</option>
+                    <option value="rekeying">Lock Rekeying</option>
+                    <option value="keyduplication">Key Duplication</option>
+                    <option value="deadbolt">Deadbolt Installation</option>
+                    <option value="smartlock">Smart Lock Setup</option>
+                    <option value="masterkey">Master Key Systems</option>
+                    <option value="commercial">Commercial Security Solutions</option>
+                </select>
+                <label for="date">Preferred Date:</label>
+                <input type="date" id="date" name="date" required>
+                <label for="time">Preferred Time:</label>
+                <input type="time" id="time" name="time" required>
+            </fieldset>
+
+            <fieldset class="Additional-Information">
+                <legend>Additional Information</legend>
+                <label for="notes">Describe Location or Provide Additional Information:</label>
+                <textarea id="notes" name="notes" rows="4" cols="50"></textarea>
+                <label for="upload">Upload Relevant Documents or Images:</label>
+                <input type="file" id="upload" name="upload" accept=".jpg,.jpeg,.png,.pdf">
+            </fieldset>
+
+            <fieldset class="Discount-Subscription">
+                <legend>Monthly Discount Subscription</legend>
+                <label class="radio-option">
+                    <input type="radio" name="subscription" value="yes">
+                    <strong>Yes,</strong> I would like to subscribe to receive discount offers!
+                </label>
+                <br>
+                <label class="radio-option">
+                    <input type="radio" name="subscription" value="no">
+                    <strong>No,</strong> I do not wish to subscribe to the discount offers.
+                </label>
+            </fieldset>
+
+            <!-- 5. SUBMISSION SECTION -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Schedule Appointment</button>
+                </div>
+                </form>
+                <dialog id="confirmation-modal" class="confirmation-modal">
+                    <div class="modal-content">
+                        <h3>Appointment Request Received!</h3>
+                        <p>Thank you for choosing Cypher and Key. Our team will contact you shortly to confirm your booking.</p>
+                        <button type="button" id="close-modal-btn" class="btn-primary">Done</button>
+                    </div>
+                </dialog>
+        </form>
+    </section>
+
+    <footer>
+        <nav class="footer-nav">
+            <ul class="footer-links">
+                <li><a href="HomePage.html">Home</a></li>
+                <li><a href="AboutUs.html">About Us</a></li>
+                <li><a href="Services.html">Services Provided</a></li>
+                <li><a href="Booking.html">Schedule Appointment</a></li>
+                <li><a href="../index.html">Return to Index Page</a></li>
+            </ul>
+        </nav>
+        <p class="footer-copy">&copy; 2026 Cypher and Key. All rights reserved.</p>
+    </footer>
+
+        <script>
+            const bookingForm = document.getElementById("booking-form");
+            const modal = document.getElementById("confirmation-modal");
+            const closeBtn = document.getElementById("close-modal-btn");
+
+            bookingForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                modal.showModal();
+                this.reset();
+            });
+
+            closeBtn.addEventListener("click", function () {
+                modal.close();
+                window.location.href = "HomePage.html";
+            });
+
+            // Optional: Close when clicking outside the modal box
+            modal.addEventListener("click", function (e) {
+                if (e.target === modal) {
+                    modal.close();
+                    window.location.href = "HomePage.html";
+                }
+            });
+        </script>
+</body>
+</html>
