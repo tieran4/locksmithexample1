@@ -158,12 +158,11 @@ a {
     font-weight: 600;
     font-size: 0.95rem;
     padding: 12px 24px;
-    border: none;
+    border: 2px solid var(--accent-color);
     border-radius: 5px;
     cursor: pointer;
     text-align: center;
     transition: background-color 0.2s ease;
-    border: 2px solid var(--accent-color); /* Keeps height identical to .btn-outline */
 }
 
 .btn-primary-broad {
@@ -174,16 +173,7 @@ a {
 .btn-primary-broad:hover,
 .btn-submit:hover {
     background-color: var(--accent-hover);
-}
-
-.btn-secondary {
-  background-color: #ffffff;
-  color: #007bff;
-}
-
-.btn-secondary:hover {
-  background-color: #e7f1ff; /* Subtle light-blue tint on hover */
-  color: #0056b3;
+    border-color: var(--accent-hover);
 }
 
 .btn-outline {
@@ -213,15 +203,16 @@ a {
     font-weight: 600;
     font-size: 0.95rem;
     padding: 12px 24px;
-    border: none;
+    border: 2px solid #6c757d;
     border-radius: 5px;
     cursor: pointer;
     text-align: center;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .btn-secondary:hover {
     background-color: #5a6268;
+    border-color: #5a6268;
 }
 
 /* ==========================================================================
@@ -245,8 +236,11 @@ a {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
-.Homepage-Description div {
+.Homepage-Description > div {
     width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .Homepage-Description h1,
@@ -256,8 +250,9 @@ a {
     text-align: center;
 }
 
-
 .Homepage-Description p {
+    width: 100%;
+    text-align: left;
     color: var(--text-muted);
     margin-bottom: 20px;
     line-height: 1.65;
@@ -318,8 +313,8 @@ a {
     margin-bottom: 24px;
 }
 
-.about-values.full-width-services h2{
-    margin-bottom: 20px
+.about-values.full-width-services h2 {
+    margin-bottom: 20px;
 }
 
 .services-grid {
@@ -330,7 +325,7 @@ a {
 }
 
 header h1,
-header h3{
+header h3 {
     font-size: 2rem;
     font-weight: 700;
     margin-bottom: 12px;
@@ -344,6 +339,7 @@ header h3{
     max-width: 650px;
     margin: 0 auto 32px auto;
 }
+
 /* Spans a 7th orphan card full-width at the bottom of a 3-column desktop grid */
 .services-grid .service-card:last-child:nth-child(3n + 1) {
     grid-column: 1 / -1;
@@ -584,8 +580,12 @@ footer {
     }
 
     .img-Homepage-Description,
-    .Homepage-Description div {
+    .Homepage-Description > div {
         width: 100%;
+    }
+
+    .Homepage-Description p {
+        text-align: center;
     }
 
     .about-story-wrapper,
@@ -596,33 +596,3 @@ footer {
 
     .services-grid {
         grid-template-columns: 1fr;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="tel"],
-    input[type="number"],
-    input[type="date"],
-    input[type="time"],
-    input[type="file"],
-    textarea,
-    select {
-        width: 100%;
-    }
-
-    .footer-links {
-        flex-direction: column;
-        gap: 12px;
-    }
-}
-
-@media (max-width: 480px) {
-    .form-actions {
-        flex-direction: column;
-    }
-
-    .form-actions .btn-submit,
-    .form-actions .btn-secondary {
-        width: 100%;
-    }
-}
